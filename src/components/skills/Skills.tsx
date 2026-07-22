@@ -9,6 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import { BookOpen, Briefcase } from "lucide-react";
 
 const aiSkills = [
   "Python",
@@ -62,14 +63,11 @@ const toolLogos = [
 ];
 
 // --- FRAMER MOTION VARIANTS ---
-
 const textContainerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
+    transition: { staggerChildren: 0.1 },
   },
 };
 
@@ -77,9 +75,7 @@ const typewriterContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.03,
-    },
+    transition: { staggerChildren: 0.03 },
   },
 };
 
@@ -106,19 +102,17 @@ const cardContainerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
+    transition: { staggerChildren: 0.15 },
   },
 };
 
 const cardVariant: Variants = {
-  hidden: { opacity: 0, scale: 0.8, y: 50 },
+  hidden: { opacity: 0, scale: 0.9, y: 30 },
   visible: {
     opacity: 1,
     scale: 1,
     y: 0,
-    transition: { type: "spring", stiffness: 180, damping: 14 },
+    transition: { type: "spring", stiffness: 150, damping: 15 },
   },
 };
 
@@ -127,21 +121,17 @@ export default function Skills() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  // Apply spring physics for smooth, bouncy tracking
   const smoothMouseX = useSpring(mouseX, { damping: 30, stiffness: 150 });
   const smoothMouseY = useSpring(mouseY, { damping: 30, stiffness: 150 });
 
-  // 1. Left Side (Text) moves slightly with the mouse
-  const leftX = useTransform(smoothMouseX, [-0.5, 0.5], [-15, 15]);
-  const leftY = useTransform(smoothMouseY, [-0.5, 0.5], [-15, 15]);
+  const topX = useTransform(smoothMouseX, [-0.5, 0.5], [-10, 10]);
+  const topY = useTransform(smoothMouseY, [-0.5, 0.5], [-10, 10]);
 
-  // 2. Right Side (Cards) moves slightly in the opposite direction
-  const rightX = useTransform(smoothMouseX, [-0.5, 0.5], [15, -15]);
-  const rightY = useTransform(smoothMouseY, [-0.5, 0.5], [15, -15]);
+  const gridX = useTransform(smoothMouseX, [-0.5, 0.5], [10, -10]);
+  const gridY = useTransform(smoothMouseY, [-0.5, 0.5], [10, -10]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (typeof window === "undefined") return;
-    // Normalize coordinates relative to the center of the viewport
     const clientX = e.clientX / window.innerWidth - 0.5;
     const clientY = e.clientY / window.innerHeight - 0.5;
     mouseX.set(clientX);
@@ -156,18 +146,18 @@ export default function Skills() {
     >
       <BackgroundLines />
 
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 relative z-10">
+      <div className="mx-auto max-w-7xl relative z-10">
         
         {/* =========================================
-            LEFT SIDE: PARALLAX + SCROLL REVEAL
+            TOP SECTION: TEXT & INTRO
         ========================================= */}
         <motion.div
-          style={{ x: leftX, y: leftY }} // Apply Parallax
-          variants={textContainerVariants} // Apply Scroll Reveal
+          style={{ x: topX, y: topY }}
+          variants={textContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          className="flex flex-col justify-center"
+          viewport={{ once: true, amount: 0.2 }}
+          className="mb-20 max-w-3xl"
         >
           <motion.p
             variants={paragraphVariant}
@@ -178,7 +168,7 @@ export default function Skills() {
 
           <motion.h2
             variants={typewriterContainer}
-            className="mb-8 text-5xl font-bold leading-tight"
+            className="mb-8 text-4xl font-bold leading-tight md:text-5xl lg:text-6xl"
           >
             {headingLines.map((line, lineIndex) => (
               <span key={lineIndex} className="block">
@@ -197,63 +187,131 @@ export default function Skills() {
 
           <motion.p
             variants={paragraphVariant}
-            className="text-lg leading-9 text-gray-300"
+            className="text-lg leading-relaxed text-gray-300"
           >
-            I am a Data Science graduate passionate about
-            Artificial Intelligence, Machine Learning, and
-            building scalable software systems.
-            <br />
-            <br />
-            My experience includes developing AI-powered
-            applications, semantic search engines, analytics
-            platforms, and full-stack enterprise solutions.
-            <br />
-            <br />
-            I specialize in Retrieval-Augmented Generation
-            (RAG), NLP systems, backend architecture, and
-            transforming research ideas into practical
-            intelligent applications.
+            I am a Data Science graduate passionate about Artificial Intelligence, Machine Learning, and building scalable software systems. My experience includes developing AI-powered applications, semantic search engines, analytics platforms, and full-stack enterprise solutions. 
+            <br className="hidden md:block" />
+            <br className="hidden md:block" />
+            I specialize in Retrieval-Augmented Generation (RAG), NLP systems, backend architecture, and transforming research ideas into practical intelligent applications.
           </motion.p>
         </motion.div>
 
         {/* =========================================
-            RIGHT SIDE: PARALLAX + SCROLL REVEAL
+            BOTTOM SECTION: TRUE BENTO GRID
         ========================================= */}
         <motion.div
-          style={{ x: rightX, y: rightY }} // Apply Parallax
-          variants={cardContainerVariants} // Apply Scroll Reveal
+          style={{ x: gridX, y: gridY }}
+          variants={cardContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="grid gap-6"
+          viewport={{ once: true, amount: 0.1 }}
+          // Upgraded to a responsive 3-column grid
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
-          <motion.div variants={cardVariant}>
-            <BentoCard title="AI & Data Science" skills={aiSkills} />
+          {/* 1. Infinity AI Experience (Spans 2 columns on large screens) */}
+          <motion.div variants={cardVariant} className="md:col-span-2 lg:col-span-2">
+            <motion.div
+              whileHover={{ scale: 1.01 }}
+              transition={{ type: "spring", stiffness: 200 }}
+              className="relative flex h-full flex-col justify-center rounded-2xl border border-white/5 bg-neutral-900 p-8 shadow-xl"
+            >
+              <div className="mb-6 flex items-center gap-2 text-gray-400">
+                <Briefcase size={18} />
+                <p className="text-xs font-semibold uppercase tracking-[0.2em]">
+                  Experience
+                </p>
+              </div>
+              
+              <div>
+                <h3 className="text-2xl font-bold text-white">
+                  Data Science Intern
+                </h3>
+                <div className="mt-2 flex flex-wrap items-center gap-4 border-b border-white/10 pb-5">
+                  <p className="text-sm font-bold tracking-wider text-red-300 uppercase">
+                    Infinity AI (Pvt) Ltd.
+                  </p>
+                  <p className="text-xs font-semibold text-gray-400 bg-white/5 px-3 py-1.5 rounded-md">
+                    Jun 2025 – Jan 2026
+                  </p>
+                </div>
+                
+                <ul className="mt-5 space-y-3 text-sm md:text-base leading-relaxed text-gray-300 list-disc list-outside pl-5">
+                  <li>Built NLP and AI-based data solutions using Python.</li>
+                  <li>Worked on machine learning workflows, embeddings, and data preprocessing pipelines.</li>
+                  <li>Collaborated on AI product development and experimentation.</li>
+                  <li>Applied practical data science methods in production-oriented environments.</li>
+                </ul>
+              </div>
+            </motion.div>
           </motion.div>
 
-          <motion.div variants={cardVariant}>
-            <BentoCard title="Backend & Enterprise" skills={backendSkills} />
-          </motion.div>
-
-          <motion.div variants={cardVariant}>
-            <BentoCard title="Research & AI Engineering" skills={researchSkills} />
-          </motion.div>
-
-          {/* Tools & Frameworks Logos */}
-          <motion.div variants={cardVariant}>
+          {/* 2. ICHORA Publication (Spans 1 column) */}
+          <motion.div variants={cardVariant} className="md:col-span-1 lg:col-span-1">
             <motion.div
               whileHover={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 200 }}
-              className="flex h-[180px] flex-col justify-center rounded-2xl bg-neutral-900 p-6"
+              className="relative flex h-full flex-col justify-center rounded-2xl border border-white/5 bg-neutral-900 p-8 shadow-xl"
             >
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
+              <div className="mb-6 flex items-center gap-2 text-gray-400">
+                <BookOpen size={18} />
+                <p className="text-xs font-semibold uppercase tracking-[0.2em]">
+                  Publication
+                </p>
+              </div>
+              
+              <div className="flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-lg font-bold text-white leading-relaxed">
+                    CardioRAG: Toward Trustworthy Medical Question Answering through Hypothetical Document and Instruction-Aware Embedding
+                  </h3>
+                  
+                  <div className="mt-5 flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-red-500/20 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-red-300">
+                      Co-Author
+                    </span>
+                    <span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
+                      ICHORA 2026
+                    </span>
+                  </div>
+                </div>
+                
+                <p className="mt-6 border-t border-white/10 pt-5 text-sm leading-relaxed text-gray-400">
+                  Published in the International Congress on Human-Computer Interaction, Optimization and Robotic Applications.
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+
+          {/* 3. AI Skills */}
+          <motion.div variants={cardVariant} className="md:col-span-1 lg:col-span-1">
+            <BentoCard title="AI & Data Science" skills={aiSkills} />
+          </motion.div>
+
+          {/* 4. Backend Skills */}
+          <motion.div variants={cardVariant} className="md:col-span-1 lg:col-span-1">
+            <BentoCard title="Backend & Enterprise" skills={backendSkills} />
+          </motion.div>
+
+          {/* 5. Research Skills */}
+          <motion.div variants={cardVariant} className="md:col-span-1 lg:col-span-1">
+            <BentoCard title="Research & AI Engineering" skills={researchSkills} />
+          </motion.div>
+
+          {/* 6. Tools & Frameworks Logos (Full Width Strip) */}
+          <motion.div variants={cardVariant} className="md:col-span-2 lg:col-span-3">
+            <motion.div
+              whileHover={{ scale: 1.01 }}
+              transition={{ type: "spring", stiffness: 200 }}
+              className="flex flex-col md:flex-row items-center justify-between gap-8 rounded-2xl border border-white/5 bg-neutral-900 px-8 py-6 shadow-xl"
+            >
+              <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
                 Core Stack
               </p>
-              <div className="grid grid-cols-4 gap-3 md:gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8">
                 {toolLogos.map((logo) => (
                   <div
                     key={logo.name}
-                    className="group relative flex items-center justify-center rounded-xl bg-black/20 p-2.5 transition-colors hover:bg-black/50"
+                    className="group relative flex items-center justify-center rounded-xl bg-black/20 p-3 transition-colors hover:bg-black/50"
                     title={logo.name}
                   >
                     <img
@@ -266,9 +324,9 @@ export default function Skills() {
               </div>
             </motion.div>
           </motion.div>
-        </motion.div>
 
+        </motion.div>
       </div>
-    </section> 
+    </section>
   );
 }

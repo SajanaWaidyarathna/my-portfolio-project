@@ -46,7 +46,7 @@ const child = {
   },
 };
 
-// 1. The Upgraded Custom Cursor Component with Torch Effect
+// 1. The Upgraded Custom Cursor Component with Smaller Torch Effect
 function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isVisible, setIsVisible] = useState(false);
@@ -77,8 +77,8 @@ function CustomCursor() {
         mass: 0.5,
       }}
     >
-      {/* The Torch Glow */}
-      <div className="absolute h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.12)_0%,transparent_50%)]" />
+      {/* The Torch Glow (Size reduced from 400px to 200px) */}
+      <div className="absolute h-[200px] w-[200px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.05)_0%,transparent_50%)]" />
       
       {/* The Core Dot */}
       <div className="absolute h-4 w-4 rounded-full bg-white mix-blend-difference" />
@@ -202,7 +202,7 @@ export default function IntroOverlay() {
                 className="mt-16 flex w-64 flex-col items-center gap-3 sm:w-80"
               >
                 <div className="flex w-full justify-between text-[10px] font-semibold uppercase tracking-widest text-white/50">
-                  <span>Loading...</span>
+                  <span>System Initialization</span>
                   <span className="tabular-nums">{progress}%</span>
                 </div>
                 

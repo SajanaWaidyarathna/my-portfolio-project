@@ -11,7 +11,10 @@
     --foreground: #ededed;
   }
 }
-
+/* Hides the default system cursor everywhere */
+* {
+  cursor: none !important;
+}
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

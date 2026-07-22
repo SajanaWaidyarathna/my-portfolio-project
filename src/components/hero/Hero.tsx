@@ -141,9 +141,7 @@ export default function Hero() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="mb-4 text-center"
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-red-300">
-              Sajana Waidyarathna
-            </p>
+            
             <p className="mt-1 text-sm tracking-widest text-gray-300">
               Data Scientist & Software Engineer
             </p>
@@ -157,9 +155,7 @@ export default function Hero() {
               transition={{ type: "spring", stiffness: 200, damping: 18 }}
               className="cursor-default text-center text-4xl font-bold md:text-7xl lg:text-8xl"
             >
-              Building Intelligent
-              <br />
-              Systems
+             Sajana Waidyarathna
             </motion.h2>
           </motion.div>
         </div>
