@@ -57,9 +57,11 @@ export default function Navbar() {
       initial="visible"
       animate={hidden ? "hidden" : "visible"}
       transition={{ duration: 0.35, ease: "easeInOut" }}
-      className="fixed left-1/2 top-6 z-50 flex -translate-x-1/2 items-center rounded-full border border-white/10 bg-[#0a0a0a]/60 p-1.5 backdrop-blur-xl shadow-[0_0_40px_rgba(220,38,38,0.05)]"
+      // Lifted slightly on mobile (top-4) vs desktop (top-6) and adjusted inner padding
+      className="fixed left-1/2 top-4 z-50 flex w-[95vw] max-w-fit -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-[#0a0a0a]/60 p-1 backdrop-blur-xl shadow-[0_0_40px_rgba(220,38,38,0.05)] md:top-6 md:p-1.5"
     >
-      <div className="flex items-center gap-1">
+      {/* Tightened gap on mobile */}
+      <div className="flex items-center gap-0.5 sm:gap-1">
         {navItems.map((item, index) => (
           <a
             key={item.name}
@@ -67,7 +69,8 @@ export default function Navbar() {
             onClick={(e) => handleScroll(e, item.href)}
             onMouseEnter={() => setHoveredIndex(index)}
             onMouseLeave={() => setHoveredIndex(null)}
-            className="relative rounded-full px-5 py-2.5"
+            // Reduced padding for mobile to keep the pill tightly wrapped
+            className="relative rounded-full px-3 py-2 sm:px-4 md:px-5 md:py-2.5"
           >
             {/* The sliding background pill */}
             {hoveredIndex === index && (
@@ -82,8 +85,8 @@ export default function Navbar() {
               />
             )}
             
-            {/* The Text */}
-            <span className="relative z-10 text-xs font-bold uppercase tracking-[0.2em] text-gray-400 transition-colors duration-300 hover:text-white">
+            {/* The Text - Made smaller and whitespace-nowrap to prevent line breaks */}
+            <span className="relative z-10 whitespace-nowrap text-[10px] font-bold uppercase tracking-widest text-gray-400 transition-colors duration-300 hover:text-white md:text-xs md:tracking-[0.2em]">
               {item.name}
             </span>
           </a>

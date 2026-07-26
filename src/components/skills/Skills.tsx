@@ -142,7 +142,8 @@ export default function Skills() {
     <section
       id="skills"
       onMouseMove={handleMouseMove}
-      className="relative overflow-hidden bg-[#5A0F1B] px-8 py-32 text-white"
+      // Tightened vertical padding on mobile (py-20)
+      className="relative overflow-hidden bg-[#5A0F1B] px-6 py-20 text-white md:px-8 md:py-32"
     >
       <BackgroundLines />
 
@@ -157,18 +158,19 @@ export default function Skills() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="mb-20 max-w-3xl"
+          // Tightened margin on mobile
+          className="mb-12 max-w-3xl md:mb-20"
         >
           <motion.p
             variants={paragraphVariant}
-            className="mb-4 uppercase tracking-[0.4em] text-red-300"
+            className="mb-4 uppercase tracking-[0.4em] text-red-300 text-xs md:text-sm"
           >
             About Me
           </motion.p>
 
           <motion.h2
             variants={typewriterContainer}
-            className="mb-8 text-4xl font-bold leading-tight md:text-5xl lg:text-6xl"
+            className="mb-6 text-3xl font-bold leading-tight md:mb-8 md:text-5xl lg:text-6xl"
           >
             {headingLines.map((line, lineIndex) => (
               <span key={lineIndex} className="block">
@@ -187,7 +189,7 @@ export default function Skills() {
 
           <motion.p
             variants={paragraphVariant}
-            className="text-lg leading-relaxed text-gray-300"
+            className="text-base leading-relaxed text-gray-300 md:text-lg"
           >
             I am a Data Science graduate passionate about Artificial Intelligence, Machine Learning, and building scalable software systems. My experience includes developing AI-powered applications, semantic search engines, analytics platforms, and full-stack enterprise solutions. 
             <br className="hidden md:block" />
@@ -205,37 +207,38 @@ export default function Skills() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          // Upgraded to a responsive 3-column grid
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          // Tightened gap on mobile
+          className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3"
         >
-          {/* 1. Infinity AI Experience (Spans 2 columns on large screens) */}
+          {/* 1. Infinity AI Experience */}
           <motion.div variants={cardVariant} className="md:col-span-2 lg:col-span-2">
             <motion.div
-              whileHover={{ scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 200 }}
-              className="relative flex h-full flex-col justify-center rounded-2xl border border-white/5 bg-neutral-900 p-8 shadow-xl"
+              whileHover={{ y: -5 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="group relative flex h-full flex-col justify-center overflow-hidden rounded-[2rem] border border-white/5 bg-neutral-900/40 p-6 shadow-lg transition-colors hover:border-white/10 hover:bg-neutral-900/60 md:p-8"
             >
-              <div className="mb-6 flex items-center gap-2 text-gray-400">
-                <Briefcase size={18} />
-                <p className="text-xs font-semibold uppercase tracking-[0.2em]">
+              <div className="mb-4 flex items-center gap-2 text-gray-400 md:mb-6">
+                <Briefcase size={16} className="md:w-5 md:h-5" />
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] md:text-xs">
                   Experience
                 </p>
               </div>
               
-              <div>
-                <h3 className="text-2xl font-bold text-white">
+              <div className="relative z-10">
+                <h3 className="text-xl font-bold text-white transition-colors duration-300 group-hover:text-red-100 md:text-2xl">
                   Data Science Intern
                 </h3>
-                <div className="mt-2 flex flex-wrap items-center gap-4 border-b border-white/10 pb-5">
-                  <p className="text-sm font-bold tracking-wider text-red-300 uppercase">
+                <div className="mt-2 flex flex-wrap items-center gap-3 border-b border-white/10 pb-4 md:gap-4 md:pb-5">
+                  <p className="text-xs font-bold tracking-wider text-red-300 uppercase md:text-sm">
                     Infinity AI (Pvt) Ltd.
                   </p>
-                  <p className="text-xs font-semibold text-gray-400 bg-white/5 px-3 py-1.5 rounded-md">
+                  <p className="text-[10px] font-semibold text-gray-400 bg-white/5 px-2 py-1 rounded-md md:text-xs md:px-3 md:py-1.5">
                     Jun 2025 – Jan 2026
                   </p>
                 </div>
                 
-                <ul className="mt-5 space-y-3 text-sm md:text-base leading-relaxed text-gray-300 list-disc list-outside pl-5">
+                {/* Tighter line height and spacing on mobile */}
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-gray-300 list-disc list-outside pl-4 md:mt-5 md:space-y-3 md:text-base md:pl-5">
                   <li>Built NLP and AI-based data solutions using Python.</li>
                   <li>Worked on machine learning workflows, embeddings, and data preprocessing pipelines.</li>
                   <li>Collaborated on AI product development and experimentation.</li>
@@ -245,37 +248,37 @@ export default function Skills() {
             </motion.div>
           </motion.div>
 
-          {/* 2. ICHORA Publication (Spans 1 column) */}
+          {/* 2. ICHORA Publication */}
           <motion.div variants={cardVariant} className="md:col-span-1 lg:col-span-1">
             <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 200 }}
-              className="relative flex h-full flex-col justify-center rounded-2xl border border-white/5 bg-neutral-900 p-8 shadow-xl"
+              whileHover={{ y: -5 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="group relative flex h-full flex-col justify-center overflow-hidden rounded-[2rem] border border-white/5 bg-neutral-900/40 p-6 shadow-lg transition-colors hover:border-white/10 hover:bg-neutral-900/60 md:p-8"
             >
-              <div className="mb-6 flex items-center gap-2 text-gray-400">
-                <BookOpen size={18} />
-                <p className="text-xs font-semibold uppercase tracking-[0.2em]">
+              <div className="mb-4 flex items-center gap-2 text-gray-400 md:mb-6">
+                <BookOpen size={16} className="md:w-5 md:h-5" />
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] md:text-xs">
                   Publication
                 </p>
               </div>
               
-              <div className="flex-1 flex flex-col justify-between">
+              <div className="flex-1 flex flex-col justify-between relative z-10">
                 <div>
-                  <h3 className="text-lg font-bold text-white leading-relaxed">
+                  <h3 className="text-base font-bold text-white leading-relaxed transition-colors duration-300 group-hover:text-red-100 md:text-lg">
                     CardioRAG: Toward Trustworthy Medical Question Answering through Hypothetical Document and Instruction-Aware Embedding
                   </h3>
                   
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-red-500/20 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-red-300">
+                  <div className="mt-4 flex flex-wrap items-center gap-2 md:mt-5">
+                    <span className="rounded-full bg-red-500/20 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-red-300 transition-colors group-hover:bg-red-500/30 md:px-3 md:py-1.5 md:text-xs">
                       Co-Author
                     </span>
-                    <span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
+                    <span className="rounded-full bg-white/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white md:px-3 md:py-1.5 md:text-xs">
                       ICHORA 2026
                     </span>
                   </div>
                 </div>
                 
-                <p className="mt-6 border-t border-white/10 pt-5 text-sm leading-relaxed text-gray-400">
+                <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-gray-400 md:mt-6 md:pt-5 md:text-sm">
                   Published in the International Congress on Human-Computer Interaction, Optimization and Robotic Applications.
                 </p>
               </div>
@@ -297,27 +300,28 @@ export default function Skills() {
             <BentoCard title="Research & AI Engineering" skills={researchSkills} />
           </motion.div>
 
-          {/* 6. Tools & Frameworks Logos (Full Width Strip) */}
+          {/* 6. Tools & Frameworks Logos */}
           <motion.div variants={cardVariant} className="md:col-span-2 lg:col-span-3">
             <motion.div
-              whileHover={{ scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 200 }}
-              className="flex flex-col md:flex-row items-center justify-between gap-8 rounded-2xl border border-white/5 bg-neutral-900 px-8 py-6 shadow-xl"
+              whileHover={{ y: -5 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="group relative flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden rounded-[2rem] border border-white/5 bg-neutral-900/40 p-6 shadow-lg transition-colors hover:border-white/10 hover:bg-neutral-900/60 md:px-8 md:py-6"
             >
               <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
                 Core Stack
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8">
+              {/* Forced into a 4-column grid on mobile to save massive vertical space */}
+              <div className="relative z-10 grid w-full grid-cols-4 gap-3 md:flex md:w-auto md:flex-wrap md:items-center md:justify-center md:gap-8">
                 {toolLogos.map((logo) => (
                   <div
                     key={logo.name}
-                    className="group relative flex items-center justify-center rounded-xl bg-black/20 p-3 transition-colors hover:bg-black/50"
+                    className="group/icon relative flex items-center justify-center rounded-xl bg-black/20 p-3 transition-colors hover:bg-white/5 border border-transparent hover:border-white/10"
                     title={logo.name}
                   >
                     <img
                       src={logo.url}
                       alt={logo.name}
-                      className="h-8 w-8 opacity-60 grayscale transition-all duration-300 group-hover:scale-110 group-hover:opacity-100 group-hover:grayscale-0"
+                      className="h-6 w-6 opacity-60 grayscale transition-all duration-300 group-hover/icon:scale-110 group-hover/icon:opacity-100 group-hover/icon:grayscale-0 md:h-8 md:w-8"
                     />
                   </div>
                 ))}
