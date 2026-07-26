@@ -60,10 +60,10 @@ export default function Projects() {
           </motion.div>
         </div>
 
-        {/* CARDS CONTAINER WITH PARALLAX */}
+        {/* CARDS CONTAINER: Upgraded to a 2-Column Grid */}
         <motion.div 
           style={{ x: cardsX, y: cardsY }} 
-          className="space-y-12"
+          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10"
         >
           {projects.map((project) => (
             <ProjectCard key={project.title} project={project} />

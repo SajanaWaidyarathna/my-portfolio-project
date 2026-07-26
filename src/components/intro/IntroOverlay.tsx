@@ -202,7 +202,7 @@ export default function IntroOverlay() {
                 className="mt-16 flex w-64 flex-col items-center gap-3 sm:w-80"
               >
                 <div className="flex w-full justify-between text-[10px] font-semibold uppercase tracking-widest text-white/50">
-                  <span>System Initialization</span>
+                  <span>Loading...</span>
                   <span className="tabular-nums">{progress}%</span>
                 </div>
                 

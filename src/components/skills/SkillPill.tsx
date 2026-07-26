@@ -1,11 +1,19 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 interface SkillPillProps {
   label: string;
 }
 
 export default function SkillPill({ label }: SkillPillProps) {
   return (
-    <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-200 transition hover:bg-white/10">
+    <motion.span
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      className="cursor-default rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-gray-300 transition-colors duration-300 hover:border-red-400/30 hover:bg-red-400/10 hover:text-red-200"
+    >
       {label}
-    </span>
+    </motion.span>
   );
 }

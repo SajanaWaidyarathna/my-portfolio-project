@@ -28,8 +28,8 @@ export default function Hero() {
   const titleX = useTransform(smoothMouseX, [-0.5, 0.5], [-15, 15]);
   const titleY = useTransform(smoothMouseY, [-0.5, 0.5], [-15, 15]);
 
-  const avatarX = useTransform(smoothMouseX, [-0.5, 0.5], [-35, 35]);
-  const avatarY = useTransform(smoothMouseY, [-0.5, 0.5], [-15, 15]);
+  const avatarX = useTransform(smoothMouseX, [-0.5, 0.5], [-10, 10]);
+  const avatarY = useTransform(smoothMouseY, [-0.5, 0.5], [-10, 10]);
 
   useEffect(() => {
     setIsMounted(true);
@@ -131,53 +131,70 @@ export default function Hero() {
         </motion.h1>
       </motion.div>
 
-      <div className="relative z-10 flex min-h-screen flex-col items-center justify-between pt-24 pb-12">
+      {/* =========================================
+          4. MAIN CONTENT
+      ========================================= */}
+      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center pt-24 pb-12">
         
-        {/* TOP CONTENT: Name & Main Title */}
+        {/* Subtle Profile Avatar */}
+        <motion.div
+          style={{ x: avatarX, y: avatarY }}
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: showIntro ? 0 : 1, scale: showIntro ? 0.5 : 1 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+          className="mb-8"
+        >
+          <div className="relative h-24 w-24 overflow-hidden rounded-full border border-white/20 bg-white/5 backdrop-blur-md shadow-2xl transition-all duration-500 hover:scale-110 hover:border-white/40 md:h-32 md:w-32">
+            <img
+              src="/profile.png"
+              alt="Sajana Waidyarathna"
+              className="h-full w-full object-cover grayscale transition-all duration-500 hover:grayscale-0"
+            />
+          </div>
+        </motion.div>
+
+        {/* Text Block */}
         <div className="flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: showIntro ? 0 : 1, y: showIntro ? -20 : 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
             className="mb-4 text-center"
           >
-            
-            <p className="mt-1 text-sm tracking-widest text-gray-300">
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-red-300">
               Data Scientist & Software Engineer
             </p>
           </motion.div>
 
-          <motion.div style={{ x: titleX, y: titleY }} className="z-10 mt-4">
+          <motion.div style={{ x: titleX, y: titleY }} className="z-10 mt-2">
             <motion.h2
-              initial={{ opacity: 0, y: 60 }}
-              animate={{ opacity: showIntro ? 0 : 1, y: showIntro ? 60 : 0 }}
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 200, damping: 18 }}
-              className="cursor-default text-center text-4xl font-bold md:text-7xl lg:text-8xl"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: showIntro ? 0 : 1, y: showIntro ? 40 : 0 }}
+              transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.2 }}
+              className="cursor-default text-center text-4xl font-bold md:text-6xl lg:text-8xl"
             >
-             Sajana Waidyarathna
+              Sajana Waidyarathna
             </motion.h2>
           </motion.div>
         </div>
 
-        {/* BOTTOM CONTENT: Avatar Image safely pushed down */}
+        {/* Scroll Down Indicator */}
         <motion.div
-          style={{ x: avatarX, y: avatarY }}
-          className="pointer-events-none mt-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: showIntro ? 0 : 1 }}
+          transition={{ duration: 1, delay: 1.2 }}
+          className="absolute bottom-12 flex flex-col items-center gap-3 text-gray-400"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.5, y: 150 }}
-            animate={{ opacity: showIntro ? 0 : 1, scale: showIntro ? 0.5 : 1, y: showIntro ? 150 : 0 }}
-            whileHover={{ scale: 1.05, y: -10 }}
-            transition={{ type: "spring", stiffness: 150, damping: 12, delay: 0.2 }}
-            className="pointer-events-auto h-[320px] w-[240px] cursor-pointer overflow-hidden rounded-t-full border border-white/20 bg-white/10 backdrop-blur-md md:h-[380px] md:w-[280px]"
-          >
-            <img
-              src="/profile.png"
-              alt="Sajana Waidyarathna"
-              className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">
+            Scroll to explore
+          </span>
+          <div className="flex h-12 w-7 justify-center rounded-full border-2 border-white/10 p-1.5">
+            <motion.div
+              animate={{ y: [0, 16, 0] }}
+              transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+              className="h-2 w-2 rounded-full bg-white/50"
             />
-          </motion.div>
+          </div>
         </motion.div>
 
       </div>
