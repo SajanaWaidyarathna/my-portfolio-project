@@ -1,47 +1,160 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-rule: var(--rule);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-band-line: var(--band-line);
+  --color-accent: var(--accent);
+  --color-select: var(--select);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #ffffff;
+  --ink: #111111;
+  --mute: #4a4a4a;
+  --rule: #d2d2d2;
+  --band: #5a0f1b;
+  --band-ink: #ffffff;
+  --band-line: #5a0f1b;
+  --accent: #5a0f1b;
+  --select: #f6e6e7;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-/* Hides the default system cursor everywhere */
-* {
-  cursor: none !important;
-}
-@theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  
-  /* These assume you are injecting these variables via Next.js next/font */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-
-  /* Let Tailwind automatically generate the utility class */
-  --animate-premium-pulse: premiumPulse 1.8s ease-in-out infinite;
-
-  @keyframes premiumPulse {
-    0%, 100% {
-      transform: scale(1);
-      opacity: 1;
-    }
-    50% {
-      transform: scale(1.35);
-      opacity: 0.45;
-    }
+    --paper: #141414;
+    --ink: #ececec;
+    --mute: #aaaaaa;
+    --rule: #3a3a3a;
+    --band: #7d1726;
+    --band-ink: #ffffff;
+    --band-line: #ff9aa5;
+    --accent: #ff9aa5;
+    --select: #311a1d;
+    color-scheme: dark;
   }
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+  }
+
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans, Arial, Helvetica, sans-serif);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--band);
+    color: var(--band-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  a,
+  button {
+    text-underline-offset: 3px;
+    transition-property: color, text-decoration-color, text-decoration-thickness;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  p,
+  li,
+  td,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-detail-in {
+  animation: detail-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes enter-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes enter-name {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@utility animate-enter-rise {
+  animation: enter-rise 640ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-enter-fade {
+  animation: enter-fade 500ms ease-out var(--d, 0ms) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-enter-draw {
+  animation: enter-draw 720ms cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0ms) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-enter-name {
+  animation: enter-name 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }
