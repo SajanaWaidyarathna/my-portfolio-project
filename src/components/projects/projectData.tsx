@@ -199,6 +199,361 @@ Answerability Check       Authority Check
       </>
     )
   },
+
+  {
+    title: "AWS E-Commerce Customer Analytics & Segmentation",
+    subtitle: "End-to-End AWS Data Engineering Pipeline & Serverless ML Deployment",
+    description:
+      "An end-to-end cloud data engineering and machine learning project that transforms raw e-commerce transactions into customer-level features, segments customers with K-Means, and exposes the trained model through a serverless prediction API on AWS.",
+    image: "/projects/aws.png",
+    technologies: [
+      "AWS S3",
+      "AWS Glue",
+      "Amazon Athena",
+      "PySpark",
+      "Python",
+      "SQL",
+      "Scikit-learn",
+      "K-Means",
+      "Docker",
+      "AWS Lambda",
+      "Amazon ECR",
+      "API Gateway"
+    ],
+    github: "https://github.com/SajanaWaidyarathna/ecommerce-analytics-project",
+    live: null,
+    content: (
+      <>
+        <div className="mb-10 mt-8 rounded-xl border border-orange-500/30 bg-orange-500/10 p-6 shadow-[0_0_30px_rgba(249,115,22,0.05)] first:mt-0">
+          <div className="flex items-start gap-4">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-500/20 text-orange-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 8v4l3 3" />
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+            </span>
+            <div>
+              <h4 className="mb-1 text-lg font-bold text-white">Cloud Data Engineering & Machine Learning Project</h4>
+              <p className="text-sm leading-relaxed text-gray-300">
+                The AWS infrastructure and serverless API were implemented as part of the project. The deployed AWS resources were later removed to avoid ongoing credit consumption, so a live API is not currently available.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white first:mt-0">Project Overview</h3>
+        <p className="mb-6 leading-relaxed text-gray-300">
+          This project builds an end-to-end analytics workflow for e-commerce transaction data. It combines cloud-based data engineering with customer analytics and machine learning: raw transactions are ingested and transformed through a structured data lake, customer-level features are created for analysis, and K-Means clustering is used to identify customer segments.
+        </p>
+        <p className="mb-8 leading-relaxed text-gray-300">
+          The trained segmentation model is packaged for inference in a Docker container and deployed through Amazon ECR, AWS Lambda, and API Gateway to provide a serverless prediction endpoint.
+        </p>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Data Lake Architecture: Bronze, Silver & Gold</h3>
+        <p className="mb-6 leading-relaxed text-gray-300">
+          The data pipeline follows a Medallion Architecture, separating raw source data from cleaned transaction data and analytical customer features.
+        </p>
+        <div className="my-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-5">
+            <h4 className="mb-2 font-bold text-amber-200">Bronze — Raw Data</h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              Original e-commerce transaction data is stored in Amazon S3, preserving the raw source before transformation.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-400/20 bg-white/5 p-5">
+            <h4 className="mb-2 font-bold text-slate-200">Silver — Clean Transactions</h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              AWS Glue and PySpark clean and standardize the transactions, handle missing customer IDs, identify cancelled transactions, calculate revenue, and write the transformed data as Parquet files to <code className="text-red-200">silver/transactions/</code>.
+            </p>
+          </div>
+          <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-5">
+            <h4 className="mb-2 font-bold text-yellow-200">Gold — Customer Features</h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              A second Glue transformation aggregates transaction history into customer-level analytical features and stores the output in <code className="text-red-200">gold/customer_features/</code>.
+            </p>
+          </div>
+        </div>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Pipeline Workflow</h3>
+        <div className="mb-8 overflow-x-auto rounded-xl border border-white/10 bg-[#050505] p-6 shadow-inner">
+          <pre className="font-mono text-xs leading-relaxed tracking-wide text-orange-100/80">
+{`E-Commerce Transaction Data
+          |
+          v
+   Amazon S3 — Bronze
+      Raw Data
+          |
+          v
+     AWS Glue ETL
+  Cleaning & Transformation
+          |
+          v
+   Amazon S3 — Silver
+  Clean Transaction Data
+          |
+          v
+     AWS Glue ETL
+ Customer Feature Engineering
+          |
+          v
+    Amazon S3 — Gold
+  Customer-Level Features
+          |
+          +---------> Amazon Athena / SQL
+          |
+          v
+     K-Means Clustering
+          |
+          +---------> PCA Visualization
+          |
+          +---------> Silhouette Analysis
+          |
+          v
+    Serialized Model Artifacts
+          |
+          v
+       Docker Image
+          |
+          v
+       Amazon ECR
+          |
+          v
+       AWS Lambda
+          |
+          v
+       API Gateway
+          |
+          v
+       POST /predict`}
+          </pre>
+        </div>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Customer Feature Engineering</h3>
+        <p className="mb-4 leading-relaxed text-gray-300">
+          The Gold layer converts transaction-level records into a customer-level dataset suitable for segmentation. The engineered features include:
+        </p>
+        <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {[
+            ["Recency", "recency_days — days since the customer's most recent transaction"],
+            ["Frequency", "frequency — customer transaction frequency"],
+            ["Monetary Value", "monetary_value — total customer spending"],
+            ["Average Order Value", "average_order_value — average value per order"],
+            ["Purchase Volume", "total_items — total items purchased"],
+            ["Product Diversity", "unique_products — number of distinct products purchased"],
+            ["Cancelled Transactions", "cancelled_transactions — count of cancelled transactions"],
+            ["Return Rate", "return_rate — customer return rate"],
+            ["Geography", "country — customer's country"]
+          ].map(([name, detail]) => (
+            <div key={name} className="rounded-lg border border-white/10 bg-white/5 p-4">
+              <h4 className="mb-1 font-semibold text-white">{name}</h4>
+              <p className="text-sm leading-relaxed text-gray-400">{detail}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mb-8 leading-relaxed text-gray-300">
+          Amazon Athena is used to query the transformed datasets with SQL, making the curated customer data accessible for analytical exploration and downstream machine learning.
+        </p>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Machine Learning: Customer Segmentation</h3>
+        <p className="mb-6 leading-relaxed text-gray-300">
+          Scikit-learn is used to prepare customer features and apply K-Means clustering. StandardScaler is included in the feature preparation workflow, while PCA provides a lower-dimensional view of the customer segments. Silhouette Analysis is used to evaluate the clustering structure.
+        </p>
+        <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <h4 className="mb-2 font-bold text-white">K-Means</h4>
+            <p className="text-sm leading-relaxed text-gray-400">Groups customers according to similarities in their engineered behavioural features.</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <h4 className="mb-2 font-bold text-white">PCA</h4>
+            <p className="text-sm leading-relaxed text-gray-400">Projects customer feature data into a lower-dimensional space for cluster visualization.</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <h4 className="mb-2 font-bold text-white">Silhouette Analysis</h4>
+            <p className="text-sm leading-relaxed text-gray-400">Assesses how well customer observations fit within their assigned clusters compared with other clusters.</p>
+          </div>
+        </div>
+        <p className="mb-8 leading-relaxed text-gray-300">
+          The trained model and supporting artifacts are serialized with Joblib and stored in Amazon S3 for use by the inference application.
+        </p>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Serverless Model Deployment</h3>
+        <p className="mb-6 leading-relaxed text-gray-300">
+          To make the segmentation model accessible beyond the training environment, the inference application is containerized with Docker. The container image is published to Amazon Elastic Container Registry (ECR), configured for execution with AWS Lambda, and exposed through Amazon API Gateway as a <code className="text-red-200">POST /predict</code> endpoint.
+        </p>
+        <ul className="mb-8 list-disc space-y-3 pl-6 text-gray-300 marker:text-red-400">
+          <li><strong className="text-white">Docker:</strong> Packages the inference application and its dependencies into a consistent container image.</li>
+          <li><strong className="text-white">Amazon ECR:</strong> Stores the container image used by the serverless inference function.</li>
+          <li><strong className="text-white">AWS Lambda:</strong> Runs the model inference application without managing a dedicated server.</li>
+          <li><strong className="text-white">API Gateway:</strong> Provides an HTTP interface for sending customer feature data to the prediction endpoint.</li>
+          <li><strong className="text-white">IAM & CloudWatch:</strong> Support AWS permissions and operational logging/monitoring.</li>
+        </ul>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Key Engineering Work</h3>
+        <div className="mb-12 space-y-5">
+          <div className="rounded-xl border border-white/5 bg-black/20 p-6">
+            <h4 className="mb-2 font-bold text-white">Building a Layered Data Lake</h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              Structured the workflow into Bronze, Silver, and Gold layers so raw records, cleaned transactions, and customer-level analytical features remain separated and reusable.
+            </p>
+          </div>
+          <div className="rounded-xl border border-white/5 bg-black/20 p-6">
+            <h4 className="mb-2 font-bold text-white">Transforming Transactions into Customer Behaviour</h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              Designed customer-level aggregations that turn transaction history into recency, frequency, monetary, product, cancellation, and return-related features for segmentation.
+            </p>
+          </div>
+          <div className="rounded-xl border border-white/5 bg-black/20 p-6">
+            <h4 className="mb-2 font-bold text-white">Taking ML Beyond the Notebook</h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              Packaged the trained model in a Docker-based inference service and connected the container deployment to AWS Lambda and API Gateway.
+            </p>
+          </div>
+        </div>
+
+        <div className="mb-8 rounded-xl border border-white/10 bg-white/5 p-6">
+          <h4 className="mb-2 font-bold text-white">Deployment Availability</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            The project includes an AWS serverless deployment implementation, but the AWS resources have since been decommissioned to avoid continued credit usage. The API is therefore not currently online. The source code and implementation details remain available in the GitHub repository.
+          </p>
+        </div>
+      </>
+    )
+  }, 
+
+  
+  {
+    title: "FMCG Data Engineering & Analytics Platform",
+    subtitle: "Enterprise Data Integration, Incremental Processing & Business Intelligence",
+    description:
+      "A Databricks-based data engineering and analytics platform integrating parent and child company data across customers, products, pricing, and orders. Built with PySpark and Delta Lake, the platform delivers validated Bronze-Silver-Gold data pipelines, incremental fact-table processing, dimensional models, and business intelligence dashboards.",
+    image: "/projects/databricks.png",
+    technologies: [
+      "Databricks",
+      "PySpark",
+      "Delta Lake",
+      "SQL",
+      "Python",
+      "Databricks AI/BI",
+      "ETL / ELT",
+      "Medallion Architecture",
+      "Data Modelling"
+    ],
+    github: null,
+    live: null,
+    content: (
+      <>
+        <div className="mb-10 mt-8 rounded-xl border border-red-500/30 bg-red-500/10 p-6 shadow-[0_0_30px_rgba(239,68,68,0.05)] first:mt-0">
+          <div className="flex items-start gap-4">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-500/20 text-red-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 8v4l3 3" />
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+            </span>
+            <div>
+              <h4 className="mb-1 text-lg font-bold text-white">Databricks Project</h4>
+              <p className="text-sm leading-relaxed text-gray-300">
+                The project is maintained in a Databricks workspace and is not currently published in a public GitHub repository. The portfolio entry describes the implemented data engineering and analytics work without presenting a non-existent public source-code link.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white first:mt-0">Project Overview</h3>
+        <p className="mb-6 leading-relaxed text-gray-300">
+          This project implements an FMCG data engineering and analytics platform designed to integrate data from parent and child companies. It brings together key business domains—including customers, products, pricing, and orders—within a structured data platform built on Databricks.
+        </p>
+        <p className="mb-8 leading-relaxed text-gray-300">
+          The platform uses a Bronze-Silver-Gold architecture to organize ingestion, cleansing, validation, transformation, and analytical modelling. Curated data is then used to support sales, product, customer, and market analysis through Databricks AI/BI dashboards.
+        </p>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Medallion Data Architecture</h3>
+        <div className="my-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-5">
+            <h4 className="mb-2 font-bold text-amber-200">Bronze — Source Integration</h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              Organizes source data from parent and child companies, including customer, product, pricing, and order information, as the foundation for downstream processing.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-400/20 bg-white/5 p-5">
+            <h4 className="mb-2 font-bold text-slate-200">Silver — Validated Data</h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              PySpark ETL/ELT pipelines standardize and validate records. Invalid records are routed through quarantine workflows rather than being silently included in curated datasets.
+            </p>
+          </div>
+          <div className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-5">
+            <h4 className="mb-2 font-bold text-yellow-200">Gold — Analytics-Ready Data</h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              Curated business data is organized into fact and dimension models to support reporting, business analysis, and Databricks AI/BI dashboards.
+            </p>
+          </div>
+        </div>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Data Engineering & Processing</h3>
+        <ul className="mb-8 list-disc space-y-3 pl-6 text-gray-300 marker:text-red-400">
+          <li><strong className="text-white">Cross-Company Data Integration:</strong> Integrated parent and child company datasets across customers, products, pricing, and orders.</li>
+          <li><strong className="text-white">PySpark ETL/ELT Pipelines:</strong> Developed distributed data transformations for standardization, validation, and preparation of downstream datasets.</li>
+          <li><strong className="text-white">Data Quality & Quarantine:</strong> Implemented validation workflows to identify invalid records and separate them for quarantine instead of allowing them into trusted analytical outputs.</li>
+          <li><strong className="text-white">Incremental Processing:</strong> Used Delta Lake MERGE operations to apply incremental changes to the Gold fact table.</li>
+        </ul>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Incremental Processing with Delta Lake</h3>
+        <p className="mb-6 leading-relaxed text-gray-300">
+          Delta Lake MERGE was used to support incremental updates to the Gold fact table. This allowed newly processed data to be incorporated into the existing analytical table rather than rebuilding the full dataset for each processing cycle.
+        </p>
+        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+            <p className="mb-2 text-sm font-semibold tracking-wide text-gray-400">INITIAL GOLD FACT TABLE</p>
+            <p className="text-3xl font-black text-white">96,615</p>
+            <p className="mt-2 text-sm text-gray-500">Records</p>
+          </div>
+          <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-6">
+            <p className="mb-2 text-sm font-semibold tracking-wide text-emerald-200/70">AFTER INCREMENTAL PROCESSING</p>
+            <p className="text-3xl font-black text-emerald-200">101,100</p>
+            <p className="mt-2 text-sm text-gray-400">Records</p>
+          </div>
+        </div>
+        <p className="mb-8 leading-relaxed text-gray-300">
+          The Gold fact table grew by <strong className="text-white">4,485 records</strong>, from 96,615 to 101,100, through the implemented incremental processing workflow.
+        </p>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Dimensional Modelling & Business Intelligence</h3>
+        <p className="mb-6 leading-relaxed text-gray-300">
+          Built fact and dimension models to organize curated business data for analytical querying. Databricks AI/BI dashboards use these models to provide views into key business areas:
+        </p>
+        <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {[
+            ["Sales Analysis", "Explore sales performance across the integrated business data."],
+            ["Product Analysis", "Analyze product-related performance and trends."],
+            ["Customer Analysis", "Support analysis of customer activity and behaviour."],
+            ["Market Analysis", "Provide business-facing views for market-level analysis."]
+          ].map(([name, detail]) => (
+            <div key={name} className="rounded-lg border border-white/10 bg-white/5 p-5">
+              <h4 className="mb-1 font-semibold text-white">{name}</h4>
+              <p className="text-sm leading-relaxed text-gray-400">{detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">Technology Stack</h3>
+        <div className="mb-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <h4 className="mb-2 font-bold text-white">Data Engineering</h4>
+            <p className="text-sm leading-relaxed text-gray-400">Databricks, PySpark, Delta Lake, Python, and SQL for distributed data processing, transformations, and incremental data management.</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <h4 className="mb-2 font-bold text-white">Analytics & Reporting</h4>
+            <p className="text-sm leading-relaxed text-gray-400">Fact/dimension modelling and Databricks AI/BI dashboards for sales, product, customer, and market analysis.</p>
+          </div>
+        </div>
+      </>
+    )
+
+      
+  },
+
+
+  
   {
     title: "AI YouTube Song Analyzer",
     subtitle: "AI-Powered Lyric Understanding & Audience Interpretation Analysis",
@@ -341,6 +696,223 @@ Lyrics Embedding   Comment Embeddings
       </>
     )
   },
+
+  
+{
+  title: "Haritha Rice Mill Management System",
+  subtitle: "",
+  description:
+    "An end-to-end rice mill management platform independently led and developed to digitize customer management, paddy orders, processing workflows, rice collections, expenses, notifications, and business reporting, with contributions from a project collaborator.",
+  image: "/projects/haritha.jpg",
+  technologies: [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "MongoDB",
+    "Mongoose",
+    "JWT Authentication",
+    "Firebase Cloud Messaging",
+    "Tailwind CSS",
+    "Excel / XLSX"
+  ],
+  github: "https://github.com/SajanaWaidyarathna/haritha-repo-1",
+  live: "https://haritha-repo-1.vercel.app/login",
+  content: (
+    <>
+      <div className="mb-10 mt-8 rounded-xl border border-red-500/30 bg-red-500/10 p-6 shadow-[0_0_30px_rgba(239,68,68,0.05)] first:mt-0">
+        <div className="flex items-start gap-4">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-500/20 text-red-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4" />
+              <path d="M12 16h.01" />
+            </svg>
+          </span>
+          <div>
+            <h4 className="mb-1 text-lg font-bold text-white">
+              Real time orders tracking application for a rice mill
+            </h4>
+            <p className="text-sm leading-relaxed text-gray-300">
+               Developed as a real-world solution to streamline rice mill operations,
+      addressing practical business requirements through digital order
+      management, processing workflows, customer management, expense tracking,
+      and reporting.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white first:mt-0">
+        Project Overview
+      </h3>
+
+      <p className="mb-6 leading-relaxed text-gray-300">
+        Haritha applicatoin is a rice mill management platform designed to bring essential mill operations into one connected system. It supports customer records, paddy intake, order processing, rice collections, expense tracking, notifications, and operational reporting through an administrator workspace, alongside customer-facing order access.
+      </p>
+
+      <p className="mb-8 leading-relaxed text-gray-300">
+        The application was built around the practical needs of a rice mill, with a responsive interface and Sinhala labels to make everyday workflows easier for non-technical users. It is implemented as a full-stack Next.js application with MongoDB-backed data management and dedicated API routes.
+      </p>
+
+      <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">
+        Core Features
+      </h3>
+
+      <div className="mb-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Customer & Account Management</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Separate administrator and customer access, secure authentication, customer registration, account activation controls, and password management.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Paddy Order Management</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Record incoming paddy orders, customer details, received weights, paddy types, special instructions, and manual order priorities.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Processing Plans & Workflow</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Create daily processing plans, set workload targets, select priority orders, and track orders through heating, drying, and ready-for-collection stages.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Rice Collections & Balances</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Record final rice weights and individual handovers, support partial collections, preserve collection history, and track remaining quantities and order closure details.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Expense Management</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Manage gas, labour, grinding, and other expenses using configurable rates and order-related weight calculations.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Reports & Excel Exports</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Review order, collection, and expense information using date filters, search, summaries, and spreadsheet exports.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Push Notifications</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Firebase Cloud Messaging supports customer-facing order updates, collection-related notifications, and delayed-order alerts.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Sinhala-First Responsive Interface</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Mobile-friendly screens and Sinhala interface labels make the platform more approachable for day-to-day rice mill operations.
+          </p>
+        </div>
+      </div>
+
+      <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">
+        Order Lifecycle
+      </h3>
+
+      <p className="mb-6 leading-relaxed text-gray-300">
+        The order lifecycle tracks paddy from intake through the mill's processing stages and final rice handover. Administrators can update processing statuses, record the final rice weight, and manage complete or partial collections while retaining a history of each handover.
+      </p>
+
+      <div className="mb-8 overflow-x-auto rounded-xl border border-white/10 bg-[#050505] p-6">
+        <div className="flex min-w-[620px] items-center justify-between gap-3 text-center text-xs font-semibold text-gray-300">
+          {[
+            "Received",
+            "Heating",
+            "Drying",
+            "Ready for Collection",
+            "Partially / Fully Collected"
+          ].map((stage, index) => (
+            <React.Fragment key={stage}>
+              <div className="flex min-h-16 flex-1 items-center justify-center rounded-lg border border-red-400/20 bg-red-400/10 px-3 py-2">
+                {stage}
+              </div>
+              {index !== 4 && (
+                <span className="text-red-300">→</span>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+
+      <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">
+        Technical Implementation
+      </h3>
+
+      <ul className="mb-8 list-disc space-y-3 pl-6 text-gray-300 marker:text-red-400">
+        <li>
+          <strong className="text-white">Full-Stack Application:</strong>{" "}
+          Developed with Next.js App Router, React, and TypeScript, with API routes handling application operations and business logic.
+        </li>
+        <li>
+          <strong className="text-white">Database Design:</strong>{" "}
+          Used MongoDB and Mongoose models to manage users, orders, collections, expenses, processing plans, and related records.
+        </li>
+        <li>
+          <strong className="text-white">Authentication & Authorization:</strong>{" "}
+          Implemented JWT-based authentication with cookie-backed sessions and role-aware access for administrators and customers.
+        </li>
+        <li>
+          <strong className="text-white">Notifications:</strong>{" "}
+          Integrated Firebase Cloud Messaging for web push notifications and order-related alerts.
+        </li>
+        <li>
+          <strong className="text-white">Operational Reporting:</strong>{" "}
+          Implemented filtered reporting, collection and expense summaries, and Excel export functionality.
+        </li>
+        <li>
+          <strong className="text-white">Deployment:</strong>{" "}
+          Deployed the application through Vercel with a cloud-hosted MongoDB database.
+        </li>
+      </ul>
+
+      <h3 className="mb-6 mt-8 border-b border-white/10 pb-4 text-2xl font-bold text-white">
+        Technology Stack
+      </h3>
+
+      <div className="mb-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Frontend & Application</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Next.js, React, TypeScript, Tailwind CSS, and Next.js App Router.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Backend & Database</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Next.js API routes, MongoDB, Mongoose, JWT authentication, and cookie-based sessions.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Notifications & Deployment</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Firebase Cloud Messaging and Vercel.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+          <h4 className="mb-2 font-bold text-white">Reporting & Exports</h4>
+          <p className="text-sm leading-relaxed text-gray-400">
+            Operational dashboards, filtered reports, collection and expense summaries, and Excel spreadsheet exports.
+          </p>
+        </div>
+      </div>
+    </>
+  )
+}
+,
   {
     title: "Luxe Studio",
     subtitle: "Full-Stack Salon Appointment & Management Platform",
@@ -740,4 +1312,11 @@ Lyrics Embedding   Comment Embeddings
       </>
     )
   }
+  
+  
+  
+
+
+  
+
 ];
